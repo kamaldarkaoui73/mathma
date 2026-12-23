@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-navy: #132540;
+    --brand-navy-deep: #0a1730;
+    --brand-turquoise: #1aaba6;
+    --brand-turquoise-soft: #d5f7f2;
+    --surface: #ffffff;
+    --surface-muted: #f5f7fa;
+    --ink: #0f1b2d;
+    --ink-muted: #4a5a70;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-muted text-ink antialiased;
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Arabic pages use the Arabic font stack; French pages the Latin stack. */
+  html[dir="rtl"] body {
+    @apply font-arabic;
+    line-height: 1.85;
+  }
+
+  html[dir="ltr"] body {
+    @apply font-latin;
+    line-height: 1.65;
+  }
+
+  /* Accessible, consistent focus ring for all interactive elements. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-turquoise-500 ring-offset-2 ring-offset-white;
+  }
+
+  ::selection {
+    background-color: var(--brand-turquoise-soft);
+    color: var(--brand-navy-deep);
+  }
+
+  /* Arabic numerals in tabular contexts look better with lining figures. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Page container used across sections. */
+  .mathma-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Subtle dotted grid used behind hero sections. */
+  .bg-grid-soft {
+    background-image: radial-gradient(rgb(19 37 64 / 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Gradient text for brand accents. */
+  .text-gradient-brand {
+    @apply bg-gradient-to-l from-turquoise-400 via-turquoise-500 to-turquoise-600 bg-clip-text text-transparent;
+  }
+
+  html[dir="ltr"] .text-gradient-brand {
+    @apply bg-gradient-to-r;
+  }
+
+  /* Decorative floating shapes behind the hero. */
+  .hero-glow {
+    background:
+      radial-gradient(40rem 24rem at 85% 10%, rgb(26 171 166 / 0.16), transparent 60%),
+      radial-gradient(36rem 22rem at 10% 90%, rgb(19 37 64 / 0.10), transparent 60%);
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars on horizontal chip rows while keeping them scrollable. */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
