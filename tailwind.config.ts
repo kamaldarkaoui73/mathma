@@ -57,9 +57,10 @@ const config: Config = {
         border: "#e2e8f0",
       },
       fontFamily: {
-        arabic: ["var(--font-cairo)", "Cairo", "Tahoma", "Segoe UI", "sans-serif"],
-        latin: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "Segoe UI", "sans-serif"],
-        sans: ["var(--font-cairo)", "var(--font-jakarta)", "system-ui", "Segoe UI", "sans-serif"],
+        // Self-hosted via @font-face in src/app/globals.css (public/fonts/*.woff2).
+        arabic: ["Cairo", "Tahoma", "Segoe UI", "sans-serif"],
+        latin: ["Plus Jakarta Sans", "system-ui", "Segoe UI", "sans-serif"],
+        sans: ["Cairo", "Plus Jakarta Sans", "system-ui", "Segoe UI", "sans-serif"],
       },
       boxShadow: {
         card: "0 1px 2px 0 rgb(10 23 48 / 0.04), 0 8px 24px -8px rgb(10 23 48 / 0.10)",
