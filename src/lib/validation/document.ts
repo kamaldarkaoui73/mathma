@@ -42,7 +42,7 @@ export const academicYearSchema = z
   }, "validation.academicYear.invalid");
 
 export const priceSchema = z
-  .number({ invalid_type_error: "validation.price.invalid" })
+  .number({ error: "validation.price.invalid" })
   .min(0, "validation.price.negative")
   .max(9999, "validation.price.tooHigh")
   .multipleOf(0.01, "validation.price.precision");

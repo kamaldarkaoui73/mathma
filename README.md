@@ -20,7 +20,7 @@ Mathematics learning platform for Moroccan middle-school students and teachers
 | Styling    | Tailwind CSS 3 + custom design tokens              |
 | Database   | Supabase PostgreSQL (SQL migrations in `supabase/`) |
 | Storage    | Supabase Storage — private bucket `educational-documents` (PDF only, 20 MB) |
-| Validation | Zod 3                                              |
+| Validation | Zod 4                                              |
 | Forms      | React Hook Form (+ `@hookform/resolvers`)          |
 | Icons      | lucide-react                                       |
 
